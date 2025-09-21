@@ -1,0 +1,58 @@
+<?php
+// Handle form submission
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = htmlspecialchars($_POST["name"]);
+    $email = htmlspecialchars($_POST["email"]);
+    $year = htmlspecialchars($_POST["year"]);
+    $role = htmlspecialchars($_POST["role"]);
+
+    // Save to a text file (simulating a database for now)
+    $file = fopen("signups.txt", "a");
+    fwrite($file, "$name | $email | $year | $role\n");
+    fclose($file);
+
+    // Redirect to success page
+    header("Location: success.php");
+    exit();
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Peer Mentorship Sign-Up</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Student Peer Mentorship Sign-Up</h2>
+        <form action="index.php" method="POST">
+            <label for="name">Full Name</label>
+            <input type="text" name="name" required>
+
+            <label for="email">Email</label>
+            <input type="email" name="email" required>
+
+            <label for="year">Year Level</label>
+            <select name="year" required>
+                <option value="">-- Select Year --</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+            </select>
+
+            <label for="role">I want to join as:</label>
+            <select name="role" required>
+                <option value="">-- Select Role --</option>
+                <option>Mentor</option>
+                <option>Mentee</option>
+            </select>
+
+            <button type="submit">Sign Up</button>
+        </form>
+    </div>
+</body>
+</html>
+
